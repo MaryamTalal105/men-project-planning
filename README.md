@@ -45,26 +45,26 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1:
-- Idea 2:
-- Idea 3:
+- Idea 1: Coffee Discovery and Review Platform
+- Idea 2: Home Coffee Bar Management 
+- Idea 3: Book Community Platform 
 
 ## 2. Choose a Project
 
 **What is your application about?**
-
+A coffee discovery and review platform focused on helping coffee lovers discover unique coffee drinks and hidden gems at local cafes, Users can explore different coffee drinks, view their descriptions and locations, read community reviews, save their favourites and share thier own experinces  
 
 **Who would use your application?**
-
+Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafrs and discovering new and interesting coffee drinks, particularly wihtin Bahrain
 
 **What problem does your application solve, or what does it help users accomplish?**
-
+Coffee lovers often discover intersting drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or find useful reviews before visting a cafe.
 
 **What are three things users should be able to do in your application?**
 
--
--
--
+- Discover coffee drinks from local cafes.
+- Share reviews, rating, photos of coffee drinks they have tried, allowing other users to explore their experiences. 
+- Save coffee drink to a personal wishlist so they can easily find and try them in the future
 
 ## 3. Brainstorm Your Data
 
