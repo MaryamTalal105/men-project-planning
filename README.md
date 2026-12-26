@@ -45,7 +45,7 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1: Coffee Discovery and Review Platform
+- Idea 1: Coffee Discovery and Community Platform
 - Idea 2: Home Coffee Bar Management 
 - Idea 3: Book Community Platform 
 
@@ -55,7 +55,7 @@ Come up with three potential project ideas:
 A coffee discovery and review platform focused on helping coffee lovers discover unique coffee drinks and hidden gems at local cafes, Users can explore different coffee drinks, view their descriptions and locations, read community reviews, save their favourites and share thier own experinces  
 
 **Who would use your application?**
-Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafrs and discovering new and interesting coffee drinks, particularly wihtin Bahrain
+Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafes and discovering new and interesting coffee drinks, particularly wihtin Bahrain
 
 **What problem does your application solve, or what does it help users accomplish?**
 Coffee lovers often discover intersting drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or find useful reviews before visting a cafe.
@@ -121,21 +121,23 @@ For example:
 
 Your fields:
 
--
--
--
--
--
+- name - String
+- description - String
+- cafeName - String
+- cafeLocation - String
+- category - String "Hot/Cold"
+- price - Number
+- image - String "image URL"
 
 ### Your Second Additional Schema
 
 **What details do you need to store?**
 
--
--
--
--
--
+- image - String "image URL"
+- captions - String "personal description"
+- rating - Number "1-5"
+- coffeeDrink - ObjectId "Reference to CoffeeDrink"
+- author - ObjectId "Reference to User"
 
 ## 4. Think About Your User Schema 
 
@@ -157,7 +159,7 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
--
+- savedDrinks "for wishlist"
 
 ### User Roles (Optional)
 
@@ -179,11 +181,11 @@ Other applications might have roles such as:
 You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
 
 **Would your application benefit from different user roles?**
-
+yes, Admin and User
 
 **If yes, what would those roles be, and what could each role do?**
-
-
+- Admin "Me" manages the coffee drink catalogue by creating, editing and deleting coffee drink listings, also browse community and moderate inappropriate content.  
+- User can browse cofee drink catalogue, create community posts, edit and delete their own posts and save drinks to their wishlist 
 ## 5. Think About Relationships
 
 Think back to our Open House application.
@@ -195,11 +197,14 @@ These relationships allowed us to identify which user a particular piece of data
 Your application must also have at least one relationship between an additional schema and the User schema.
 
 **Which of your schemas will be related to the User schema?**
-
+Both CoffeeDrink and CoffeePost
 
 **Describe the relationship in a sentence.**
-
-For example: Each maintenance request belongs to the user who submitted it.
+- Each coffee post belongs to the user who create it
+- A user can create many posts
+- A user can save many coffee drink to their wishlist and a cofee drink can be saved by many users
+- Each coffee post belongs to one coffee drink
+- A coffee drink can have many posts
 
 
 ## 6. Think About Functionality and Permissions
