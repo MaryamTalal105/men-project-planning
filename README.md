@@ -217,10 +217,13 @@ Your application must have full CRUD functionality for at least one of your addi
 - **Delete:** Remove existing data.
 
 **Which model will have full CRUD functionality?**
-
+Both
 
 **What actions should require a user to be signed in?**
-
+- Creating a community post
+- Editing or deleting their own community posts
+- Saving or removing drinks from their wishlist
+- accessing admin functionality of coffee drink listing CRUD
 
 
 ## 7. Choose a Visual Theme
@@ -239,13 +242,15 @@ For example:
 - Dark and futuristic
 
 **Which style would suit your application?**
-
+Cozy and playful
 
 **What colors would you like to use?**
-
+- Toasted Cream
+- Espresso Brown
+- Powder Blue
 
 **Are there any websites or applications that inspire you?**
-
+Coffe shops websites, creative coffee branding and pinterest 
 
 You do not need to create a wireframe or choose exact colors yet.
 
@@ -273,8 +278,9 @@ You don't need to know how these services work yet. Keep in mind that some publi
 
 **Are there any additional features or APIs you would be interested in exploring?**
 
--
--
+- Maps
+- Image Upload
+- Search and filtering
 
 **How would these features benefit your application's users?**
 
@@ -296,7 +302,12 @@ For example:
 Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
+Admin
+1. As an admin, I want to create, edit, delete and view coffee drink listing so that I can maintain coffee catalogue
+2. As an admin, I want to manage community posts so that I can remove inappropriate content
 
-1.
-2.
-3.
+
+User
+1. As a User, I want to create a community post so that I can share my experince
+2. As a User, I want to edit or delete my own posts so that I can manage the content I have shared
+3. As a User, I want to save coffee drinks to my wishlist so that I can keep track of drinks I want to try
