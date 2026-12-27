@@ -45,20 +45,20 @@ Remember that every idea will also include the existing User schema.
 
 Come up with three potential project ideas:
 
-- Idea 1: Coffee Discovery and Community Platform
+- Idea 1: Coffee Discovery and Review Platform
 - Idea 2: Home Coffee Bar Management 
 - Idea 3: Book Community Platform 
 
 ## 2. Choose a Project
 
 **What is your application about?**
-A coffee discovery and review platform focused on helping coffee lovers discover unique coffee drinks and hidden gems at local cafes, Users can explore different coffee drinks, view their descriptions and locations, read community reviews, save their favourites and share thier own experinces  
+A coffee discovery and review platform focused on helping coffee lovers discover unique coffee drinks and hidden gems at local cafes, Users can explore different coffee drinks, view their descriptions and locations, read reviews, save their favourites and share their own experinces  
 
 **Who would use your application?**
 Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafes and discovering new and interesting coffee drinks, particularly wihtin Bahrain
 
 **What problem does your application solve, or what does it help users accomplish?**
-Coffee lovers often discover intersting drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or find useful reviews before visting a cafe.
+Coffee lovers often discover intersting cafes and drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or find useful reviews before visting a cafe, this application brings local cafes information, coffee drinks reviews and saved favourites together in one place.
 
 **What are three things users should be able to do in your application?**
 
@@ -111,32 +111,28 @@ You don't need to know how to write an `enum` yet. Just consider whether any of 
 
 **What details do you need to store?**
 
-Write each detail alongside its expected data type.
-
-For example:
-
-- title — String
-- price — Number
-- isAvailable — Boolean
-
-Your fields:
-
+Cafe
 - name - String
 - description - String
-- cafeName - String
-- cafeLocation - String
-- category - String "Hot/Cold"
-- price - Number
+- area - String 
 - image - String "image URL"
+- CoffeeDrinks - Array of embedded coffee drink information
+  - name - String
+  - description - String
+  - category - String "Hot/Iced"
+  - price - Number
+  - image - String "image URL"
 
 ### Your Second Additional Schema
 
 **What details do you need to store?**
 
+Review
 - image - String "image URL"
 - captions - String "personal description"
 - rating - Number "1-5"
-- coffeeDrink - ObjectId "Reference to CoffeeDrink"
+- drinkId - String "embedded coffee drink"
+- cafe - ObjectId "Reference to Cafe"
 - author - ObjectId "Reference to User"
 
 ## 4. Think About Your User Schema 
