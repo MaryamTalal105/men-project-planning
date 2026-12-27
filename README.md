@@ -148,7 +148,7 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
-NONE
+wishlist "Array of objects"
 
 ### User Roles (Optional)
 
