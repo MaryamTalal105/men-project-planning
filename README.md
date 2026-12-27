@@ -52,19 +52,19 @@ Come up with three potential project ideas:
 ## 2. Choose a Project
 
 **What is your application about?**
-A coffee discovery and review platform focused on helping coffee lovers discover unique coffee drinks and hidden gems at local cafes, Users can explore different coffee drinks, view their descriptions and locations, read reviews, save their favourites and share their own experinces  
+A coffee community coffee journal that allows coffee lovers to share and discover coffee drink they have tried at local cafes and explore other people's coffee experince, read ratings and reviews and save intersting drinks to a personal wishlist to try later.
 
 **Who would use your application?**
-Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafes and discovering new and interesting coffee drinks, particularly wihtin Bahrain
+Coffee enthusiasts, specialty coffee lovers and people who enjoy exploring local cafes and discovering new and interesting coffee drinks, particularly wihtin Bahrain.
 
 **What problem does your application solve, or what does it help users accomplish?**
-Coffee lovers often discover intersting cafes and drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or find useful reviews before visting a cafe, this application brings local cafes information, coffee drinks reviews and saved favourites together in one place.
+Coffee lovers often discover intersting cafes and drinks through social media, recommendation and personal experinces, but it can be difficult to keep track of these discoveries or remember which drinks they want to try, this application procides a space where users can document their coffee experiences, explore community recommendations and maintain a personal wishlist.
 
 **What are three things users should be able to do in your application?**
 
-- Discover coffee drinks from local cafes.
-- Share reviews, rating, photos of coffee drinks they have tried, allowing other users to explore their experiences. 
-- Save coffee drink to a personal wishlist so they can easily find and try them in the future
+- Log and share coffee drinkns they have tried, including ratings, personal notes and photos.
+- Explore coffee discoveries and reviews shared by other users through comments.
+- Save coffee drinks to personal wishlist so they can easily find and try them in the future.
 
 ## 3. Brainstorm Your Data
 
@@ -108,30 +108,25 @@ Mongoose allows us to limit the accepted values of a String or Number field usin
 You don't need to know how to write an `enum` yet. Just consider whether any of your fields should have a limited set of possible values.
 
 ### Your First Additional Schema
-Cafe
+Sip 
 **What details do you need to store?**
 
-- name - String
-- description - String
-- area - String 
-- image - String "image URL"
-- CoffeeDrinks - Array of embedded coffee drink information
-  - name - String
-  - description - String
-  - category - String "Hot/Iced"
-  - price - Number
-  - image - String "image URL"
-
-### Your Second Additional Schema
-Review
-**What details do you need to store?**
-
-- image - String "image URL"
-- captions - String "personal description"
+- drinkName - String
+- cafeName - String
 - rating - Number "1-5"
-- drinkId - String "embedded coffee drink"
-- cafe - ObjectId "Reference to Cafe"
+- note - String
+- image - String "image URL"
 - author - ObjectId "Reference to User"
+- createdAt - Date
+  
+### Your Second Additional Schema
+Comment
+**What details do you need to store?**
+
+- text - String "Comment Content"
+- author - ObjectId "Reference to User"
+- sip - ObjectId "Reference to Sip"
+- addedAt - Date
 
 ## 4. Think About Your User Schema 
 
@@ -153,8 +148,7 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
-- savedDrinks - Array of cafe id and embedded coffee drink id "for wishlist"
-- role - String "User/Admin"
+NONE
 
 ### User Roles (Optional)
 
@@ -176,12 +170,10 @@ Other applications might have roles such as:
 You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
 
 **Would your application benefit from different user roles?**
-Yes, Admin and User
+
 
 **If yes, what would those roles be, and what could each role do?**
-- Admin "Me" manages cafe listing by creating, editing and deleting cafe information, managing the coffee drinks listed under each cafe, and view community reviews and delete inappropriate content.
-- User can browse cafes and their coffee menus, create reviews of coffee drinks, edit and delete their own reviews, and save coffee drinks to their wishlist.
-- Vistors can browse cafe listings, explore coffee menus and read reviews without registering
+
 ## 5. Think About Relationships
 
 Think back to our Open House application.
@@ -193,13 +185,16 @@ These relationships allowed us to identify which user a particular piece of data
 Your application must also have at least one relationship between an additional schema and the User schema.
 
 **Which of your schemas will be related to the User schema?**
-Reviews, through author field 
+Both Sip and Comment
 
 **Describe the relationship in a sentence.**
-- review belongs to the user who created it
-- A user can create many reviews
-- Each review is associated with one coffee drinks offered by a cafe
-- A coffee drink can have many reviews
+- Each Sip belongs to the user who created it
+- A user can create multiple Sips
+- Each Comment belongs to the user who wrote it
+- A user can write multiple Comments
+- Each Comment is associated with one Sip
+- A sip can have multiple Comments
+  
 
 
 ## 6. Think About Functionality and Permissions
@@ -215,11 +210,11 @@ Your application must have full CRUD functionality for at least one of your addi
 Both
 
 **What actions should require a user to be signed in?**
-- Creating a review
-- Editing or deleting their own reviews
-- Saving or removing drinks from their wishlist
-- accessing admin functionality of cafe listings CRUD
-
+- Creating a new Sip
+- Editing or deleting their own Sips
+- Adding or removing drinks to their wishlist
+- Creating or deleting or updating their own comments
+- Accessing personal journal 
 
 ## 7. Choose a Visual Theme
 
@@ -278,7 +273,7 @@ You don't need to know how these services work yet. Keep in mind that some publi
 - Search and filtering
 
 **How would these features benefit your application's users?**
-These features would improve the discovery experince by making it easier to find cafes, explore coffee options, locate places around Bahrain and share coffee photographs
+These features would improve the discovery experince by making it easier to locate cafes, explore coffee discoveries by location, upload photos of their drinks and find specific entries more easily.
 
 ## 9. Start Thinking About User Stories
 
@@ -297,13 +292,13 @@ For example:
 Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
-Admin
-1. As an admin, I want to create, edit, delete and view cafe listing so that I can maintain an accurate directory of local cafes.
-2. As an admin, I want to manage coffee drinks listed under each cafe so that users can explore the available offerings.
-3. As an admin, I want to view and delete inappropriate coffee drinks reviews so that I maintain a respectful community
+Registered User
+1. A a user I want to log a coffee drink I have tried so that I can document and share my experience.
+2. As a user, I want to edit and delete my own coffee enteries so that I can manage the content I have shared.
+3. As a user, I want to save coffee drinks to my wishlist so that I can keep track of drinks I want to try.
+4. As a user, I want to comment on other user's coffee enteries so that I can interact with the community.
 
 
-User
-1. As a User, I want to create a review so that I can share my experince with a particular drink.
-2. As a User, I want to edit or delete my own reviews so that I can manage the content I have shared. 
-3. As a User, I want to save coffee drinks to my wishlist so that I can keep track of drinks I want to try.
+Visitor
+1. As a visitor, I want to explore community feed so that I can discover coffee drinks shared by other users.
+
