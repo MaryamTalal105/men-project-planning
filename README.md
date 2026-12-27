@@ -108,10 +108,9 @@ Mongoose allows us to limit the accepted values of a String or Number field usin
 You don't need to know how to write an `enum` yet. Just consider whether any of your fields should have a limited set of possible values.
 
 ### Your First Additional Schema
-
+Cafe
 **What details do you need to store?**
 
-Cafe
 - name - String
 - description - String
 - area - String 
@@ -124,10 +123,9 @@ Cafe
   - image - String "image URL"
 
 ### Your Second Additional Schema
-
+Review
 **What details do you need to store?**
 
-Review
 - image - String "image URL"
 - captions - String "personal description"
 - rating - Number "1-5"
@@ -155,7 +153,8 @@ Keep the existing username and password fields, but feel free to add more!
 
 **What additional information, if any, would you like to store about your users? (Put NONE if you don't want to change the User schema at all)**
 
-- savedDrinks "for wishlist"
+- savedDrinks - Array of cafe id and embedded coffee drink id "for wishlist"
+- role - String "User/Admin"
 
 ### User Roles (Optional)
 
@@ -177,11 +176,12 @@ Other applications might have roles such as:
 You are not required to implement multiple roles. Many applications work perfectly well with just one type of user.
 
 **Would your application benefit from different user roles?**
-yes, Admin and User
+Yes, Admin and User
 
 **If yes, what would those roles be, and what could each role do?**
-- Admin "Me" manages the coffee drink catalogue by creating, editing and deleting coffee drink listings, also browse community and moderate inappropriate content.  
-- User can browse cofee drink catalogue, create community posts, edit and delete their own posts and save drinks to their wishlist 
+- Admin "Me" manages cafe listing by creating, editing and deleting cafe information, managing the coffee drinks listed under each cafe, and view community reviews and delete inappropriate content.
+- User can browse cafes and their coffee menus, create reviews of coffee drinks, edit and delete their own reviews, and save coffee drinks to their wishlist.
+- Vistors can browse cafe listings, explore coffee menus and read reviews without registering
 ## 5. Think About Relationships
 
 Think back to our Open House application.
@@ -193,14 +193,13 @@ These relationships allowed us to identify which user a particular piece of data
 Your application must also have at least one relationship between an additional schema and the User schema.
 
 **Which of your schemas will be related to the User schema?**
-Both CoffeeDrink and CoffeePost
+Reviews, through author field 
 
 **Describe the relationship in a sentence.**
-- Each coffee post belongs to the user who create it
-- A user can create many posts
-- A user can save many coffee drink to their wishlist and a cofee drink can be saved by many users
-- Each coffee post belongs to one coffee drink
-- A coffee drink can have many posts
+- review belongs to the user who created it
+- A user can create many reviews
+- Each review is associated with one coffee drinks offered by a cafe
+- A coffee drink can have many reviews
 
 
 ## 6. Think About Functionality and Permissions
@@ -216,10 +215,10 @@ Your application must have full CRUD functionality for at least one of your addi
 Both
 
 **What actions should require a user to be signed in?**
-- Creating a community post
-- Editing or deleting their own community posts
+- Creating a review
+- Editing or deleting their own reviews
 - Saving or removing drinks from their wishlist
-- accessing admin functionality of coffee drink listing CRUD
+- accessing admin functionality of cafe listings CRUD
 
 
 ## 7. Choose a Visual Theme
@@ -246,7 +245,7 @@ Cozy and playful
 - Powder Blue
 
 **Are there any websites or applications that inspire you?**
-Coffe shops websites, creative coffee branding and pinterest 
+Coffee shops websites, creative coffee branding and pinterest 
 
 You do not need to create a wireframe or choose exact colors yet.
 
@@ -279,7 +278,7 @@ You don't need to know how these services work yet. Keep in mind that some publi
 - Search and filtering
 
 **How would these features benefit your application's users?**
-
+These features would improve the discovery experince by making it easier to find cafes, explore coffee options, locate places around Bahrain and share coffee photographs
 
 ## 9. Start Thinking About User Stories
 
@@ -299,11 +298,12 @@ Write three possible user stories for your application.
 
 If you are considering multiple user roles, remember to think about each type of user.
 Admin
-1. As an admin, I want to create, edit, delete and view coffee drink listing so that I can maintain coffee catalogue
-2. As an admin, I want to manage community posts so that I can remove inappropriate content
+1. As an admin, I want to create, edit, delete and view cafe listing so that I can maintain an accurate directory of local cafes.
+2. As an admin, I want to manage coffee drinks listed under each cafe so that users can explore the available offerings.
+3. As an admin, I want to view and delete inappropriate coffee drinks reviews so that I maintain a respectful community
 
 
 User
-1. As a User, I want to create a community post so that I can share my experince
-2. As a User, I want to edit or delete my own posts so that I can manage the content I have shared
-3. As a User, I want to save coffee drinks to my wishlist so that I can keep track of drinks I want to try
+1. As a User, I want to create a review so that I can share my experince with a particular drink.
+2. As a User, I want to edit or delete my own reviews so that I can manage the content I have shared. 
+3. As a User, I want to save coffee drinks to my wishlist so that I can keep track of drinks I want to try.
